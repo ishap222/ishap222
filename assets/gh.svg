@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1000 959 448 127" width="448" height="127"><style>text{font-family:Lora,'Source Serif 4',Georgia,serif}
+.a{transform-box:fill-box;transform-origin:center}
+.in{animation:in 1.4s cubic-bezier(.22,1,.36,1) both}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.draw{stroke-dasharray:1;animation:draw 2.4s ease-in-out both}@keyframes draw{from{stroke-dashoffset:1}}
+.grow{transform-origin:left;animation:grow 2s cubic-bezier(.22,1,.36,1) both}@keyframes grow{from{transform:scaleX(0)}}
+.tw{animation:tw 4.5s ease-in-out infinite}@keyframes tw{50%{opacity:.35;transform:scale(.7) rotate(20deg)}}
+.drift{animation:drift 12s ease-in-out infinite}@keyframes drift{50%{transform:translate(10px,-5px)}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-3px)}}
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{50%{opacity:.45}}
+.ring{animation:ring 3.6s ease-out infinite}@keyframes ring{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.4)}}
+.glow{animation:glow 9s ease-in-out infinite}@keyframes glow{0%,28%,100%{filter:none;stroke:#e6cfae}12%{filter:drop-shadow(0 0 6px #ebb0b0);stroke:#cf8d93}}
+.shim{animation:shim 5s ease-in-out infinite}@keyframes shim{from{transform:translateX(-80px)}to{transform:translateX(470px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.ring,.shim{opacity:0}}</style><rect x="1000" y="959" width="448" height="127" fill="#fcf4ee"/><rect class="" x="12" y="965" width="1424" height="110" rx="14" fill="#fdf3ed" stroke="#d9bd8c"/><path class="" d="M13 1050Q180 1010 420 1055T900 1055T1435 1040V1073H13Z" fill="#f9dfdc" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M13 1045Q200 1015 420 1055T900 1050T1435 1035" fill="none" stroke="#c49a52" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M1168 982v45" fill="none" stroke="#c49a52" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="1409" y="1009" font-size="16" fill="#8a4a52" text-anchor="end" textLength="195" lengthAdjust="spacingAndGlyphs" font-style="italic">Made with ♡ by Isha P.</text><rect class="" x="1001" y="983" width="119" height="41" rx="8" fill="#f6e1c6" stroke="none"/><g transform="translate(1025 1003) scale(0.8)"><path class="" d="M-6-8v16M-6 8a3 3 0 1 0 .1 0M-6-10a3 3 0 1 0 .1 0M7-7a3 3 0 1 0 .1 0M7-3q0 8-13 8" fill="none" stroke="#3b1f22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1045" y="1009" font-size="17" fill="#3b1f22" text-anchor="start">GitHub</text></svg>
