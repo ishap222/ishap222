@@ -29,7 +29,7 @@ CSS='''text{font-family:Lora,'Source Serif 4',Georgia,serif}
 .shim{animation:shim 5s ease-in-out infinite}@keyframes shim{from{transform:translateX(-80px)}to{transform:translateX(470px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.ring,.shim{opacity:0}}'''
 def save(n,x,y,w,h,body):
-    open(O+f'assets/{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w}" height="{h}"><style>{CSS}</style><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fcf4ee"/>{body}</svg>')
+    open(O+f'assets/{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w}" height="{h}"><style>{CSS}</style>{body}</svg>')
 def D(d,c=GOLD,sw=1,t=0): return f'<path class="draw" style="animation-delay:{t}s" pathLength="1" d="{d}" fill="none" stroke="{c}" stroke-width="{sw}"/>'
 def ring(x,y,t=0): return f'<circle class="a ring" style="animation-delay:{t}s" cx="{x}" cy="{y}" r="6" fill="none" stroke="{GOLD}"/>'
 def card(x,y,w,h): return R(x,y,w,h,'#fdf6f0',LINE,14)
@@ -39,7 +39,7 @@ def G(c,b,d=0): return f'<g class="a {c}" style="animation-delay:{d}s">{b}</g>'
 import os,json,datetime,urllib.request
 Q='''query($u:String!){user(login:$u){
 contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionLevel}}}}
-repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){nodes{languages(first:10){edges{size node{name}}}}}}}}'''
+repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){nodes{languages(first:10){edges{size node{name}}}}}}}'''
 def fetch():
     token=os.environ.get('GITHUB_TOKEN')
     if not token: return None
@@ -66,7 +66,8 @@ def render(user):
                 b+=G('in',R(x,820+d['weekday']*11.5,7.5,9.5,lv[d['contributionLevel']],'none',2),.3+c*.035)
         for repo in user['repositories']['nodes']:
             for e in repo['languages']['edges']:
-                n=e['node']['name']; langs[n]=langs.get(n,0)+e['size']
+                if e['size']>0:
+                    n=e['node']['name']; langs[n]=langs.get(n,0)+e['size']
     else:
         for c in range(53):
             for r in range(7): b+=R(612+c*9,820+r*11.5,7.5,9.5,cols[0],'none',2)
