@@ -57,10 +57,12 @@ def render(user):
         cal=user['contributionsCollection']['contributionCalendar']; total=cal['totalContributions']
         weeks=cal['weeks'][-53:]; last=None; lx=-99
         for c,w in enumerate(weeks):
+            if not w['contributionDays']: continue
             x=612+c*9
             first=datetime.date.fromisoformat(w['contributionDays'][0]['date'])
             if first.month!=last:
-                if x-lx>=26 and c<51: b+=T(x,814,first.strftime('%b'),12); lx=x
+                same=sum(1 for ww in weeks[c:c+3] if ww['contributionDays'] and datetime.date.fromisoformat(ww['contributionDays'][0]['date']).month==first.month)
+                if (c>0 or same>=3) and x-lx>=24 and c<51: b+=T(x,814,first.strftime('%b'),12); lx=x
                 last=first.month
             for d in w['contributionDays']:
                 b+=G('in',R(x,820+d['weekday']*11.5,7.5,9.5,lv[d['contributionLevel']],'none',2),.3+c*.035)
